@@ -1,12 +1,15 @@
-import telebot
 import os
+import telebot
 
-TOKEN = os.getenv("8542971726:AAERRxVLTL1w_0CjwilPJmSOEI9UkQNGhdQ")  # токен возьмём из переменной окружения
+TOKEN = os.getenv("BOT_TOKEN")
+
+if not TOKEN:
+    raise RuntimeError("BOT_TOKEN not set")
 
 bot = telebot.TeleBot(TOKEN)
 
 @bot.message_handler(commands=['start'])
 def start(message):
-    bot.send_message(message.chat.id, "Привет! Бот работает 👋")
+    bot.send_message(message.chat.id, "Бот запущен ✅")
 
 bot.infinity_polling()
